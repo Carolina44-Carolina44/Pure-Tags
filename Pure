@@ -1,0 +1,214 @@
+© 2026 SanctTags • Made for gamers
+------------------------------------------------
+| SanctTags                              Menu |
+------------------------------------------------
+
+      Find a Gamertag That Actually Goes Hard
+          Sweaty. Clean. Unique. Not Taken.
+
+        -------------------------------
+        |  Game:      [ Xbox ▼ ]     |
+        |  Style:     [ Sweaty ▼ ]   |
+        |  Symbols:   [ ✔ ]          |
+        |                             |
+        |   [ Generate Gamertag ]    |
+        -------------------------------
+
+        sanctfd        [ Copy ]
+        xsanctii       [ Copy ]
+        sanctx         [ Copy ]
+
+------------------------------------------------
+| © 2026 SanctTags                             |
+------------------------------------------------
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SanctTags</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>SanctTags</h1>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Find a Gamertag That Actually Goes Hard</h2>
+      <p>Sweaty. Clean. Unique. Not Taken.</p>
+    </section>
+
+    <section class="generator">
+      <label>Game</label>
+      <select>
+        <option>Xbox</option>
+        <option>COD</option>
+        <option>Fortnite</option>
+      </select>
+
+      <label>Style</label>
+      <select>
+        <option>Sweaty</option>
+        <option>Clean</option>
+        <option>Christian</option>
+      </select>
+
+      <label>
+        <input type="checkbox"> Allow symbols
+      </label>
+
+      <button>Generate Gamertag</button>
+    </section>
+
+    <section class="results">
+      <!-- Generated names appear here -->
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 SanctTags</p>
+  </footer>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SanctTags</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>SanctTags</h1>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h2>Find a Gamertag That Actually Goes Hard</h2>
+      <p>Sweaty. Clean. Unique. Not Taken.</p>
+    </section>
+
+    <section class="generator">
+      <label>Game</label>
+      <select id="game">
+        <option>Xbox</option>
+        <option>COD</option>
+        <option>Fortnite</option>
+      </select>
+
+      <label>Style</label>
+      <select id="style">
+        <option>Sweaty</option>
+        <option>Clean</option>
+        <option>Christian</option>
+      </select>
+
+      <label class="checkbox">
+        <input type="checkbox" id="symbols"> Allow symbols
+      </label>
+
+      <button onclick="generateTag()">Generate Gamertag</button>
+    </section>
+
+    <section class="results" id="results"></section>
+  </main>
+
+  <footer>
+    <p>© 2026 SanctTags</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0d0d0d;
+  color: white;
+  text-align: center;
+}
+
+header {
+  padding: 20px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.hero {
+  margin-top: 40px;
+}
+
+.generator {
+  background: #161616;
+  width: 300px;
+  margin: 30px auto;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.generator label {
+  display: block;
+  margin-top: 10px;
+}
+
+select, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 5px;
+  border: none;
+}
+
+button {
+  background: #7c3aed;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:hover {
+  background: #6d28d9;
+}
+
+.results {
+  margin-top: 20px;
+}
+
+.result {
+  background: #222;
+  margin: 8px auto;
+  padding: 10px;
+  width: 200px;
+  border-radius: 5px;
+}
+function generateTag() {
+  const results = document.getElementById("results");
+  results.innerHTML = "";
+
+  const sweaty = ["sanct", "vxn", "ghost", "void", "nx"];
+  const christian = ["sanctfd", "redeemed", "chosen", "faithd"];
+  const endings = ["x", "ii", "d", ""];
+
+  for (let i = 0; i < 5; i++) {
+    let name = "";
+
+    if (Math.random() > 0.5) {
+      name += sweaty[Math.floor(Math.random() * sweaty.length)];
+    } else {
+      name += christian[Math.floor(Math.random() * christian.length)];
+    }
+
+    name += endings[Math.floor(Math.random() * endings.length)];
+
+    const div = document.createElement("div");
+    div.className = "result";
+    div.textContent = name;
+
+    results.appendChild(div);
+  }
+}
